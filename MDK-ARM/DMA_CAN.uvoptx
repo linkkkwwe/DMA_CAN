@@ -163,20 +163,10 @@
         <Ww>
           <count>2</count>
           <WinNumber>1</WinNumber>
-          <ItemText>\\DMA_CAN\../Core/Application/CAN_receive.c\DMMotor_joint2.tor_int</ItemText>
-        </Ww>
-        <Ww>
-          <count>3</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>ecd1</ItemText>
-        </Ww>
-        <Ww>
-          <count>4</count>
-          <WinNumber>1</WinNumber>
           <ItemText>DMMotor_joint4,0x0A</ItemText>
         </Ww>
         <Ww>
-          <count>5</count>
+          <count>3</count>
           <WinNumber>1</WinNumber>
           <ItemText>DMMotor_joint3,0x0A</ItemText>
         </Ww>

@@ -41,13 +41,13 @@ void DM_Motor_Request_Feedback(void)
         DM_Motor_SendMitFrame(id, enable);
     }
 
-    if (id == 2u)
+    if (id == 2u)   // J2：肩关节
     {
         DM_Motor_MitCtrl(id, 0.0f, GRAV_KD, -GRAV_A2 * cosf(m->pos - GRAV_PHI0_2));
     }
-    else if (id == 3u)
+    else if (id == 1u)  // J1：肘关节
     {
-        DM_Motor_MitCtrl(id, 0.0f, GRAV_KD, -GRAV_A3 * cosf(m->pos - GRAV_PHI0_3));
+        DM_Motor_MitCtrl(id, 0.0f, GRAV_KD, -GRAV_A1 * cosf(m->pos - GRAV_PHI0_1));
     }
     else    /* J1 / J4：回转轴无重力矩 */
     {
