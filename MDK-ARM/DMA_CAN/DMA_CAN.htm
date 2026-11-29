@@ -3,7 +3,7 @@
 <title>Static Call Graph - [DMA_CAN\DMA_CAN.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image DMA_CAN\DMA_CAN.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060528: Last Updated: Mon Nov 23 21:43:22 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060528: Last Updated: Sun Nov 29 21:42:56 2026
 <BR><P>
 <H3>Maximum Stack Usage =        264 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -684,7 +684,7 @@ Global Symbols
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32f407xx.o(RESET)
 </UL>
 <P><STRONG><a name="[68]"></a>Controller_Send_Task</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, controller_send_task.o(i.Controller_Send_Task))
-<BR><BR>[Stack]<UL><LI>Max Depth = 156<LI>Call Chain = Controller_Send_Task &rArr; DM_Motor_Request_Feedback &rArr; DM_Motor_MitCtrl &rArr; DM_Motor_SendMitFrame &rArr; HAL_CAN_AddTxMessage
+<BR><BR>[Stack]<UL><LI>Max Depth = 140<LI>Call Chain = Controller_Send_Task &rArr; DM_Motor_Request_Feedback &rArr; DM_Motor_MitCtrl &rArr; DM_Motor_SendMitFrame &rArr; HAL_CAN_AddTxMessage
 </UL>
 <BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osDelay
 <LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Usart_send_cotrol_data_task
@@ -709,13 +709,13 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DM_Motor_Request_Feedback
 </UL>
 
-<P><STRONG><a name="[89]"></a>DM_Motor_Request_Feedback</STRONG> (Thumb, 150 bytes, Stack size 48 bytes, dm_motor.o(i.DM_Motor_Request_Feedback))
-<BR><BR>[Stack]<UL><LI>Max Depth = 156<LI>Call Chain = DM_Motor_Request_Feedback &rArr; DM_Motor_MitCtrl &rArr; DM_Motor_SendMitFrame &rArr; HAL_CAN_AddTxMessage
+<P><STRONG><a name="[89]"></a>DM_Motor_Request_Feedback</STRONG> (Thumb, 144 bytes, Stack size 32 bytes, dm_motor.o(i.DM_Motor_Request_Feedback))
+<BR><BR>[Stack]<UL><LI>Max Depth = 140<LI>Call Chain = DM_Motor_Request_Feedback &rArr; DM_Motor_MitCtrl &rArr; DM_Motor_SendMitFrame &rArr; HAL_CAN_AddTxMessage
 </UL>
-<BR>[Calls]<UL><LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint4_motor_measure_point
-<LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint3_motor_measure_point
-<LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint2_motor_measure_point
-<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint1_motor_measure_point
+<BR>[Calls]<UL><LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint4_motor_measure_point
+<LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint3_motor_measure_point
+<LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint2_motor_measure_point
+<LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint1_motor_measure_point
 <LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DM_Motor_MitCtrl
 <LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DM_Motor_SendMitFrame
 <LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__hardfp_cosf
@@ -1241,10 +1241,10 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 76<LI>Call Chain = Usart_send_cotrol_data_task &rArr; HAL_UART_Transmit_DMA &rArr; HAL_DMA_Start_IT &rArr; DMA_SetConfig
 </UL>
 <BR>[Calls]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Key_GetMode
-<LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint4_motor_measure_point
-<LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint3_motor_measure_point
-<LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint2_motor_measure_point
-<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint1_motor_measure_point
+<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint4_motor_measure_point
+<LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint3_motor_measure_point
+<LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint2_motor_measure_point
+<LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint1_motor_measure_point
 <LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit_DMA
 <LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Append_CRC8_Check_Sum
 <LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Append_CRC16_Check_Sum
@@ -1289,22 +1289,22 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[91]"></a>get_DM_joint1_motor_measure_point</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, can_receive.o(i.get_DM_joint1_motor_measure_point))
+<P><STRONG><a name="[92]"></a>get_DM_joint1_motor_measure_point</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, can_receive.o(i.get_DM_joint1_motor_measure_point))
 <BR><BR>[Called By]<UL><LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Usart_send_cotrol_data_task
 <LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DM_Motor_Request_Feedback
 </UL>
 
-<P><STRONG><a name="[92]"></a>get_DM_joint2_motor_measure_point</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, can_receive.o(i.get_DM_joint2_motor_measure_point))
+<P><STRONG><a name="[93]"></a>get_DM_joint2_motor_measure_point</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, can_receive.o(i.get_DM_joint2_motor_measure_point))
 <BR><BR>[Called By]<UL><LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Usart_send_cotrol_data_task
 <LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DM_Motor_Request_Feedback
 </UL>
 
-<P><STRONG><a name="[93]"></a>get_DM_joint3_motor_measure_point</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, can_receive.o(i.get_DM_joint3_motor_measure_point))
+<P><STRONG><a name="[94]"></a>get_DM_joint3_motor_measure_point</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, can_receive.o(i.get_DM_joint3_motor_measure_point))
 <BR><BR>[Called By]<UL><LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Usart_send_cotrol_data_task
 <LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DM_Motor_Request_Feedback
 </UL>
 
-<P><STRONG><a name="[94]"></a>get_DM_joint4_motor_measure_point</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, can_receive.o(i.get_DM_joint4_motor_measure_point))
+<P><STRONG><a name="[91]"></a>get_DM_joint4_motor_measure_point</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, can_receive.o(i.get_DM_joint4_motor_measure_point))
 <BR><BR>[Called By]<UL><LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Usart_send_cotrol_data_task
 <LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DM_Motor_Request_Feedback
 </UL>

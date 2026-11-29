@@ -10,10 +10,10 @@
 
 #define CONTROLLER_CMD_ID 0x0302 // 自定义控制器命令码
 
-#define Joint_1_Zero_angle 0.0f
-#define Joint_2_Zero_angle 0.0f
-#define Joint_3_Zero_angle 0.0f
-#define Joint_4_Zero_angle 0.0f
+#define Joint_1_Zero_angle -1.30598164f
+#define Joint_2_Zero_angle -2.99248505f
+#define Joint_3_Zero_angle -0.78488636f
+#define Joint_4_Zero_angle -1.58216953f
 
 typedef __packed struct
 {

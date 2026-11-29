@@ -39,7 +39,7 @@ typedef struct {
 
 typedef enum
 {
-    //DM_h3510 id
+    //DM_h3510 DM_G6220 id
      CAN_joint1_MOTOR_ID = 0x01,
      CAN_joint2_MOTOR_ID = 0x02,
 	 CAN_joint3_MOTOR_ID = 0x03,

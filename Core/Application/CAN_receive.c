@@ -24,57 +24,60 @@ const DMMotor_Params_t* get_motor_params(uint8_t motor_id);
     }
 
 // -------------------------- 核心：电机参数表 --------------------------
-// 四个关节槽位全部是 DM-H3510（额定0.18/峰值0.45Nm，减速比1:1，额定500rpm）。
-// 注意：P/V/T 三对量程必须与电机内寄存器 0x15(PMAX)/0x16(VMAX)/0x17(TMAX) 一字不差，
-//       用达妙调试助手写入 PMAX=12.5、VMAX=50、TMAX=0.45 后发存储参数保存。
+// 腰=主手关节4（DM6220_ID=0x04），用 DM-G6220 中空云台电机（24V 版：额定1.3/峰值2.7Nm，空载300rpm≈31.4rad/s，减速比1:1）。
+// J1/J2/J3 已换 H3510 新版（寄存器实测 PMAX=12.5/VMAX=280/TMAX=1，三颗一致）。
+// 注意：P/V/T 三对量程必须与电机内寄存器 0x15(PMAX)/0x16(VMAX)/0x17(TMAX) 一字不差：
+//       腰J4(G6220) 寄存器实测 PMAX=12.5、VMAX=45、TMAX=10，下表已同步（无需写寄存器）；
+//       J1/J2/J3(H3510新版) 已按寄存器实测 PMAX=12.5、VMAX=280、TMAX=1 同步下表；
+//       以调试助手 Read Param 实测值为准（寄存器出厂/历史值可能与手册标称不同，以实测为准）。
 const DMMotor_Params_t dmmotor_params_table[] = {
-[DM4310_ID] = {    // H3510（关节1，槽位名沿用旧宏，按 ID 索引勿删）
+    [DM4310_ID] = {    // H3510 新版（关节1，寄存器实测 PMAX=12.5/VMAX=280/TMAX=1）
 				.P_MIN = -12.5f,
 				.P_MAX = 12.5f,
-				.V_MIN = -50.0f,
-				.V_MAX = 50.0f,
+				.V_MIN = -280.0f,
+				.V_MAX = 280.0f,
 				.KP_MIN = 0.0f,
 				.KP_MAX = 500.0f,
 				.KD_MIN = 0.0f,
 				.KD_MAX = 5.0f,
-				.T_MIN = -0.45f,
-				.T_MAX = 0.45f,
+				.T_MIN = -1.0f,
+				.T_MAX = 1.0f,
 	},
-    [DM6220_ID] = {    // H3510（关节4）
+    [DM6220_ID] = {    // DM-G6220 腰部（关节4；DM6220_ID=0x04 是关节4槽位宏名）寄存器实测 PMAX=12.5/VMAX=45/TMAX=10
 				.P_MIN = -12.5f,
 				.P_MAX = 12.5f,
-				.V_MIN = -50.0f,
-				.V_MAX = 50.0f,
+				.V_MIN = -45.0f,
+				.V_MAX = 45.0f,
 				.KP_MIN = 0.0f,
 				.KP_MAX = 500.0f,
 				.KD_MIN = 0.0f,
 				.KD_MAX = 5.0f,
-				.T_MIN = -0.45f,
-				.T_MAX = 0.45f,
+				.T_MIN = -10.0f,
+				.T_MAX = 10.0f,
     },
-    [DM8009_ID] = {    // H3510（关节3）
+    [DM8009_ID] = {    // H3510 新版（关节3，寄存器实测 PMAX=12.5/VMAX=280/TMAX=1）
 				.P_MIN = -12.5f,
 				.P_MAX = 12.5f,
-				.V_MIN = -50.0f,
-				.V_MAX = 50.0f,
+				.V_MIN = -280.0f,
+				.V_MAX = 280.0f,
 				.KP_MIN = 0.0f,
 				.KP_MAX = 500.0f,
 				.KD_MIN = 0.0f,
 				.KD_MAX = 5.0f,
-				.T_MIN = -0.45f,
-				.T_MAX = 0.45f,
+				.T_MIN = -1.0f,
+				.T_MAX = 1.0f,
     },
-    [DM10010_ID] = {   // H3510（关节2）
+    [DM10010_ID] = {   // 新电机（关节2，寄存器实测 PMAX=12.5/VMAX=280/TMAX=1）
 				.P_MIN = -12.5f,
 				.P_MAX = 12.5f,
-				.V_MIN = -50.0f,
-				.V_MAX = 50.0f,
+				.V_MIN = -280.0f,
+				.V_MAX = 280.0f,
 				.KP_MIN = 0.0f,
 				.KP_MAX = 500.0f,
 				.KD_MIN = 0.0f,
 				.KD_MAX = 5.0f,
-				.T_MIN = -0.45f,
-				.T_MAX = 0.45f,
+				.T_MIN = -1.0f,
+				.T_MAX = 1.0f,
     },
     [DMJIAZHUAN_ID] = { // 夹爪槽位（当前工程未接电机，保留原值不影响）
      	  .P_MIN = -12.5f,

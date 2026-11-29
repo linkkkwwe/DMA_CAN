@@ -21,37 +21,41 @@ static int float_to_uint(float x, float x_min, float x_max, int bits) {
 void DM_Motor_Request_Feedback(void)
 {
     static const uint8_t enable[8] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFC};
+    static uint16_t id = 1u;
+    const DMMotor_measure_t *m;
 
-    const  DMMotor_measure_t *m1 = get_DM_joint1_motor_measure_point();
-    const  DMMotor_measure_t *m2 = get_DM_joint2_motor_measure_point();
-    const  DMMotor_measure_t *m3 = get_DM_joint3_motor_measure_point();
-    const  DMMotor_measure_t *m4 = get_DM_joint4_motor_measure_point();
+    /* 每次只处理一个电机：bxCAN 只有 3 个发送邮箱，4 个电机在同一轮连发时，
+       后面的帧会被丢弃，ID 4 永远排不上队。轮转后每个电机 4 个周期服务一次。 */
+    switch (id)
+    {
+        case 1u: m = get_DM_joint1_motor_measure_point(); break;
+        case 2u: m = get_DM_joint2_motor_measure_point(); break;
+        case 3u: m = get_DM_joint3_motor_measure_point(); break;
+        default: m = get_DM_joint4_motor_measure_point(); break;
+    }
 
     /* 失能的电机补发使能帧；随后按关节发“阻尼 + 重力补偿”MIT 帧。
        J1/J4 回转轴：只给阻尼；J2/J3：τ_ff = −A·cos(pos − PHI0) 前馈。 */
-    for (uint16_t id = 1u; id <= 4u; id++)
+    if (m->err != 1u)
     {
-        const DMMotor_measure_t *m = (id == 1u) ? m1 :
-                                     (id == 2u) ? m2 :
-                                     (id == 3u) ? m3 : m4;
-        if (m->err != 1u)
-        {
-            DM_Motor_SendMitFrame(id, enable);
-        }
-
-        if (id == 2u)
-        {
-            DM_Motor_MitCtrl(id, 0.0f, GRAV_KD, -GRAV_A2 * cosf(m->pos - GRAV_PHI0_2));
-        }
-        else if (id == 3u)
-        {
-            DM_Motor_MitCtrl(id, 0.0f, GRAV_KD, -GRAV_A3 * cosf(m->pos - GRAV_PHI0_3));
-        }
-        else    /* J1 / J4：回转轴无重力矩 */
-        {
-            DM_Motor_MitCtrl(id, 0.0f, GRAV_KD, 0.0f);
-        }
+        DM_Motor_SendMitFrame(id, enable);
     }
+
+    if (id == 2u)
+    {
+        DM_Motor_MitCtrl(id, 0.0f, GRAV_KD, -GRAV_A2 * cosf(m->pos - GRAV_PHI0_2));
+    }
+    else if (id == 3u)
+    {
+        DM_Motor_MitCtrl(id, 0.0f, GRAV_KD, -GRAV_A3 * cosf(m->pos - GRAV_PHI0_3));
+    }
+    else    /* J1 / J4：回转轴无重力矩 */
+    {
+        DM_Motor_MitCtrl(id, 0.0f, GRAV_KD, 0.0f);
+    }
+
+    id++;
+    if (id > 4u) id = 1u;
 }
 
 /* MIT 帧（kp=0 纯力矩用法）：只发 kd 阻尼 + t_ff 前馈，pos/vel 填中值无意义。
