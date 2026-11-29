@@ -3,7 +3,7 @@
 <title>Static Call Graph - [DMA_CAN\DMA_CAN.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image DMA_CAN\DMA_CAN.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060528: Last Updated: Sun Nov 29 21:48:27 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060528: Last Updated: Sun Nov 29 22:29:51 2026
 <BR><P>
 <H3>Maximum Stack Usage =        264 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -709,7 +709,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DM_Motor_Request_Feedback
 </UL>
 
-<P><STRONG><a name="[89]"></a>DM_Motor_Request_Feedback</STRONG> (Thumb, 140 bytes, Stack size 24 bytes, dm_motor.o(i.DM_Motor_Request_Feedback))
+<P><STRONG><a name="[89]"></a>DM_Motor_Request_Feedback</STRONG> (Thumb, 174 bytes, Stack size 24 bytes, dm_motor.o(i.DM_Motor_Request_Feedback))
 <BR><BR>[Stack]<UL><LI>Max Depth = 132<LI>Call Chain = DM_Motor_Request_Feedback &rArr; DM_Motor_MitCtrl &rArr; DM_Motor_SendMitFrame &rArr; HAL_CAN_AddTxMessage
 </UL>
 <BR>[Calls]<UL><LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint4_motor_measure_point
@@ -824,8 +824,8 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_CAN_GetRxMessage
 <LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uint_to_float
 <LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_motor_params
-<LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 <LI><a href="#[7d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy4
+<LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 </UL>
 <BR>[Called By]<UL><LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_CAN_IRQHandler
 </UL>
