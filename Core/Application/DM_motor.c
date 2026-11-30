@@ -9,20 +9,6 @@ static int float_to_uint(float x, float x_min, float x_max, int bits);
 void DM_Motor_Request_Feedback(void);
 void DM_Motor_MitCtrl(uint16_t motor_id, float kp, float kd, float tor_ff);
 
-/* 重力补偿标定初值：调试时在 Watch 窗口直接改，立即生效；标定完把最终值写回这里。
-   PHI0_1 是“合成角”定义，旧单肘角的值作废（A1 先置 0，避免反力矩）。
-   实测两姿势 θs/θe：(-4.5703,-2.3550) 与 (-6.2079,-4.1133)
-     DIR 拟合 (θs2-θs1)/(θe1-θe2) = -0.93 → 取 -1；
-     η = θs - θe 分别为 -2.2152 / -2.0947（相差 6.9°，摆水平有误差），取平均 -2.155。 */
-volatile float GRAV_KD        = 0.011f;
-volatile float GRAV_A1        = 0.09f;
-volatile float GRAV_PHI0_1    = -2.155f;
-volatile float GRAV_ELBOW_DIR = -1.0f;
-volatile float GRAV_A2        = -0.15f;
-volatile float GRAV_PHI0_2    = -6.2285f;
-volatile float GRAV_A22       = -0.09f;
-volatile float GRAV_PHI0_22   = -2.155f;   /* 与小臂项同相位，见 PHI0_1 */
-
 
 static int float_to_uint(float x, float x_min, float x_max, int bits) {
     float span = x_max - x_min;

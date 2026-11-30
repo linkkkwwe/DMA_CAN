@@ -57,12 +57,13 @@ typedef enum
 	CAN_jiazhuan_REC_ID =0x15,
 } DM_REC_msg_id_e;
 
-// 控制ID（发送给电机的ID）
-#define DM4310_ID        CAN_joint1_MOTOR_ID    // 4310电机（关节1）
-#define DM10010_ID       CAN_joint2_MOTOR_ID    // 10010电机（关节2）
-#define DM8009_ID        CAN_joint3_MOTOR_ID    // 8009电机（关节3）
-#define DM6220_ID        CAN_joint4_MOTOR_ID    // 6220电机（关节4）
-#define DMJIAZHUAN_ID    CAN_jiazhua_MOTOR_ID   // 夹爪电机（4310）
+// 控制ID（发送给电机的ID）。主手实际装机：关节1=肘(H3510新版)、关节2=肩(H3510新版)、
+// 关节3=腕(H3510新版)、关节4=腰(DM-G6220)。DM4310_ID 等宏名是历史遗留槽位名，按 CAN ID 索引。
+#define DM4310_ID        CAN_joint1_MOTOR_ID    // 关节1=肘，H3510 新版（宏名 DM4310_ID 为历史遗留）
+#define DM10010_ID       CAN_joint2_MOTOR_ID    // 关节2=肩，H3510 新版（宏名 DM10010_ID 为历史遗留）
+#define DM8009_ID        CAN_joint3_MOTOR_ID    // 关节3=腕，H3510 新版（宏名 DM8009_ID 为历史遗留）
+#define DM6220_ID        CAN_joint4_MOTOR_ID    // 关节4=腰，DM-G6220（宏名 DM6220_ID 为历史遗留）
+#define DMJIAZHUAN_ID    CAN_jiazhua_MOTOR_ID   // 夹爪槽位（当前未接电机）
 
 extern const DMMotor_Params_t dmmotor_params_table[];
 extern float uint_to_float(int x_int, float x_min, float x_max, int bits);
