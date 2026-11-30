@@ -12,10 +12,10 @@ void DM_Motor_MitCtrl(uint16_t motor_id, float kp, float kd, float tor_ff);
 /* 重力补偿标定初值（保守起步）：调试时在 Watch 窗口直接改，立即生效；标定完把最终值写回这里。
    KD=0.10 中等阻尼；肩 A=0.08、肘 A=0.05，都远低于 0.15 上限，
    即使 PHI0 有偏差，上电也不会突然甩一下。标定时按 0.02 一档往上加。 */
-volatile float GRAV_KD     = 0.10f;
-volatile float GRAV_A2     = 0.08f;
+volatile float GRAV_KD     = 0.0f;
+volatile float GRAV_A2     = 0.0f;
 volatile float GRAV_PHI0_2 = -6.2285f;
-volatile float GRAV_A1     = 0.05f;
+volatile float GRAV_A1     = 0.0949999988f;
 volatile float GRAV_PHI0_1 = -2.3744f;
 
 
