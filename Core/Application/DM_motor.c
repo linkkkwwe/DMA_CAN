@@ -9,14 +9,19 @@ static int float_to_uint(float x, float x_min, float x_max, int bits);
 void DM_Motor_Request_Feedback(void);
 void DM_Motor_MitCtrl(uint16_t motor_id, float kp, float kd, float tor_ff);
 
-/* 重力补偿标定初值（保守起步）：调试时在 Watch 窗口直接改，立即生效；标定完把最终值写回这里。
-   KD=0.10 中等阻尼；肩 A=0.08、肘 A=0.05，都远低于 0.15 上限，
-   即使 PHI0 有偏差，上电也不会突然甩一下。标定时按 0.02 一档往上加。 */
-volatile float GRAV_KD     = 0.0f;
-volatile float GRAV_A2     = 0.0f;
-volatile float GRAV_PHI0_2 = -6.2285f;
-volatile float GRAV_A1     = 0.0949999988f;
-volatile float GRAV_PHI0_1 = -2.3744f;
+/* 重力补偿标定初值：调试时在 Watch 窗口直接改，立即生效；标定完把最终值写回这里。
+   PHI0_1 是“合成角”定义，旧单肘角的值作废（A1 先置 0，避免反力矩）。
+   实测两姿势 θs/θe：(-4.5703,-2.3550) 与 (-6.2079,-4.1133)
+     DIR 拟合 (θs2-θs1)/(θe1-θe2) = -0.93 → 取 -1；
+     η = θs - θe 分别为 -2.2152 / -2.0947（相差 6.9°，摆水平有误差），取平均 -2.155。 */
+volatile float GRAV_KD        = 0.011f;
+volatile float GRAV_A1        = 0.09f;
+volatile float GRAV_PHI0_1    = -2.155f;
+volatile float GRAV_ELBOW_DIR = -1.0f;
+volatile float GRAV_A2        = -0.15f;
+volatile float GRAV_PHI0_2    = -6.2285f;
+volatile float GRAV_A22       = -0.09f;
+volatile float GRAV_PHI0_22   = -2.155f;   /* 与小臂项同相位，见 PHI0_1 */
 
 
 static int float_to_uint(float x, float x_min, float x_max, int bits) {
@@ -44,19 +49,25 @@ void DM_Motor_Request_Feedback(void)
     }
 
     /* 失能的电机补发使能帧；随后按关节发“阻尼 + 重力补偿”MIT 帧。
-       ID1 肘 / ID2 肩：τ_ff = −A·cos(pos − PHI0) 前馈；ID3 腕 / ID4 腰：只给阻尼。 */
+       肘和肩的小臂项都用合成角 η = 肩pos + DIR·肘pos；ID3 腕 / ID4 腰只给阻尼。 */
     if (m->err != 1u)
     {
         DM_Motor_SendMitFrame(id, enable);
     }
 
-    if (id == 2u)   // J2：肩关节
+    if (id == 2u)   // 肩：大臂项 + 小臂项（小臂项随“肩+肘”合成角变化）
     {
-        DM_Motor_MitCtrl(id, 0.0f, GRAV_KD, -GRAV_A2 * cosf(m->pos - GRAV_PHI0_2));
+        const DMMotor_measure_t *el = get_DM_joint1_motor_measure_point();
+        float eta = m->pos + GRAV_ELBOW_DIR * el->pos;
+        float tau2 = -GRAV_A2  * cosf(m->pos - GRAV_PHI0_2)
+                     -GRAV_A22 * cosf(eta - GRAV_PHI0_22);
+        DM_Motor_MitCtrl(id, 0.0f, GRAV_KD, tau2);
     }
-    else if (id == 1u)  // J1：肘关节
+    else if (id == 1u)  // 肘：小臂重力取决于合成角（肩+肘），不能只看肘自己的 pos
     {
-        DM_Motor_MitCtrl(id, 0.0f, GRAV_KD, -GRAV_A1 * cosf(m->pos - GRAV_PHI0_1));
+        const DMMotor_measure_t *sh = get_DM_joint2_motor_measure_point();
+        float eta = sh->pos + GRAV_ELBOW_DIR * m->pos;
+        DM_Motor_MitCtrl(id, 0.0f, GRAV_KD, -GRAV_A1 * cosf(eta - GRAV_PHI0_1));
     }
     else    /* ID3 腕 / ID4 腰：回转轴无重力矩 */
     {

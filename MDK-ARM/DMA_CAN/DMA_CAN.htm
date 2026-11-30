@@ -3,7 +3,7 @@
 <title>Static Call Graph - [DMA_CAN\DMA_CAN.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image DMA_CAN\DMA_CAN.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060528: Last Updated: Mon Nov 30 15:34:33 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060528: Last Updated: Mon Nov 30 17:23:08 2026
 <BR><P>
 <H3>Maximum Stack Usage =        264 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -684,7 +684,7 @@ Global Symbols
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32f407xx.o(RESET)
 </UL>
 <P><STRONG><a name="[68]"></a>Controller_Send_Task</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, controller_send_task.o(i.Controller_Send_Task))
-<BR><BR>[Stack]<UL><LI>Max Depth = 132<LI>Call Chain = Controller_Send_Task &rArr; DM_Motor_Request_Feedback &rArr; DM_Motor_MitCtrl &rArr; DM_Motor_SendMitFrame &rArr; HAL_CAN_AddTxMessage
+<BR><BR>[Stack]<UL><LI>Max Depth = 140<LI>Call Chain = Controller_Send_Task &rArr; DM_Motor_Request_Feedback &rArr; DM_Motor_MitCtrl &rArr; DM_Motor_SendMitFrame &rArr; HAL_CAN_AddTxMessage
 </UL>
 <BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osDelay
 <LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Usart_send_cotrol_data_task
@@ -709,8 +709,8 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DM_Motor_Request_Feedback
 </UL>
 
-<P><STRONG><a name="[89]"></a>DM_Motor_Request_Feedback</STRONG> (Thumb, 174 bytes, Stack size 24 bytes, dm_motor.o(i.DM_Motor_Request_Feedback))
-<BR><BR>[Stack]<UL><LI>Max Depth = 132<LI>Call Chain = DM_Motor_Request_Feedback &rArr; DM_Motor_MitCtrl &rArr; DM_Motor_SendMitFrame &rArr; HAL_CAN_AddTxMessage
+<P><STRONG><a name="[89]"></a>DM_Motor_Request_Feedback</STRONG> (Thumb, 246 bytes, Stack size 32 bytes, dm_motor.o(i.DM_Motor_Request_Feedback))
+<BR><BR>[Stack]<UL><LI>Max Depth = 140<LI>Call Chain = DM_Motor_Request_Feedback &rArr; DM_Motor_MitCtrl &rArr; DM_Motor_SendMitFrame &rArr; HAL_CAN_AddTxMessage
 </UL>
 <BR>[Calls]<UL><LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint4_motor_measure_point
 <LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_DM_joint3_motor_measure_point
@@ -1045,13 +1045,13 @@ Global Symbols
 <P><STRONG><a name="[bf]"></a>HAL_UART_IRQHandler</STRONG> (Thumb, 636 bytes, Stack size 24 bytes, stm32f4xx_hal_uart.o(i.HAL_UART_IRQHandler))
 <BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = HAL_UART_IRQHandler &rArr; HAL_DMA_Abort
 </UL>
-<BR>[Calls]<UL><LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_Receive_IT
-<LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_EndRxTransfer
+<BR>[Calls]<UL><LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_EndRxTransfer
 <LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_DMA_Abort_IT
 <LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_DMA_Abort
 <LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_TxCpltCallback
 <LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_ErrorCallback
 <LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_RxEventCallback
+<LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_Receive_IT
 </UL>
 <BR>[Called By]<UL><LI><a href="#[32]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART1_IRQHandler
 </UL>

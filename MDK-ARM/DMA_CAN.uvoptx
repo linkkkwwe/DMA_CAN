@@ -173,17 +173,22 @@
         <Ww>
           <count>4</count>
           <WinNumber>1</WinNumber>
-          <ItemText>GRAV_KD</ItemText>
+          <ItemText>GRAV_A1</ItemText>
         </Ww>
         <Ww>
           <count>5</count>
           <WinNumber>1</WinNumber>
-          <ItemText>GRAV_A2</ItemText>
+          <ItemText>GRAV_KD</ItemText>
         </Ww>
         <Ww>
           <count>6</count>
           <WinNumber>1</WinNumber>
-          <ItemText>GRAV_A1</ItemText>
+          <ItemText>GRAV_A22</ItemText>
+        </Ww>
+        <Ww>
+          <count>7</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>GRAV_A2</ItemText>
         </Ww>
       </WatchWindow1>
       <Tracepoint>
